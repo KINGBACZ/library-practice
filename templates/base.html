@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Библиотека колледжа{% endblock %} · Учёт книг</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('loans_page') }}">
+      <span class="brand-mark" aria-hidden="true">Б</span>
+      <span><strong>Библиотека колледжа</strong><small>Учёт экземпляров и выдач</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="{{ url_for('copies_page') }}" class="{% if request.endpoint in ('copies_page', 'new_copy', 'edit_copy') %}active{% endif %}">Экземпляры</a>
+      <a href="{{ url_for('readers_page') }}" class="{% if request.endpoint in ('readers_page', 'new_reader', 'edit_reader') %}active{% endif %}">Читатели</a>
+      <a href="{{ url_for('loans_page') }}" class="{% if request.endpoint in ('loans_page', 'new_loan') %}active{% endif %}">Выдачи</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">Учебный проект · Данные сохраняются в PostgreSQL</footer>
+</body>
+</html>

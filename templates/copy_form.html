@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% set source = copy or {} %}
+{% block title %}{{ 'Редактирование экземпляра' if copy else 'Новый экземпляр' }}{% endblock %}
+{% block content %}
+<section class="form-shell">
+  <a class="back-link" href="{{ url_for('copies_page') }}">← К списку экземпляров</a>
+  <div class="form-card card">
+    <p class="eyebrow">Каталог книг</p>
+    <h1>{{ 'Редактировать экземпляр' if copy else 'Добавить экземпляр' }}</h1>
+    <p class="muted">Укажите данные конкретного физического экземпляра.</p>
+    {% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" class="form-grid">
+      <label>Инвентарный номер <span class="required">*</span>
+        <input name="inventory_no" maxlength="40" required value="{{ request.form.get('inventory_no', source.get('inventory_no', '')) }}" placeholder="Например, INV-005">
+      </label>
+      <label>Название книги <span class="required">*</span>
+        <input name="title" maxlength="200" required value="{{ request.form.get('title', source.get('title', '')) }}" placeholder="Название">
+      </label>
+      <label>Автор <span class="required">*</span>
+        <input name="author" maxlength="200" required value="{{ request.form.get('author', source.get('author', '')) }}" placeholder="Имя автора">
+      </label>
+      <label>Год издания
+        <input type="number" name="publication_year" min="1000" max="2100" value="{{ request.form.get('publication_year', source.get('publication_year') or '') }}" placeholder="Например, 2020">
+      </label>
+      <div class="form-actions">
+        <button class="button primary" type="submit">{{ 'Сохранить изменения' if copy else 'Добавить экземпляр' }}</button>
+        <a class="button secondary" href="{{ url_for('copies_page') }}">Отмена</a>
+      </div>
+    </form>
+    <p class="form-note"><span class="required">*</span> Обязательные поля. Инвентарный номер должен быть уникальным.</p>
+  </div>
+</section>
+{% endblock %}

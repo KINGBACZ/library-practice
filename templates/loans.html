@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Выдачи книг{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Журнал библиотеки</p>
+    <h1>Выдачи книг</h1>
+    <p class="muted">История выдач и возвратов. Возвращённые записи не удаляются.</p>
+  </div>
+  <a class="button primary" href="{{ url_for('new_loan') }}">＋ Оформить выдачу</a>
+</section>
+
+<div class="toolbar card">
+  <form method="get" action="{{ url_for('loans_page') }}" class="filter-form">
+    <label class="check-label"><input type="checkbox" name="active" value="1" {% if active_only %}checked{% endif %} onchange="this.form.submit()"> <span>Показать только невозвращённые книги</span></label>
+  </form>
+  <span class="muted">Записей: <strong>{{ loans|length }}</strong></span>
+</div>
+
+<div class="card table-card">
+  {% if loans %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Книга</th><th>Инвентарный №</th><th>Читатель</th><th>Дата выдачи</th><th>Состояние</th><th class="actions-col">Действие</th></tr></thead>
+      <tbody>
+      {% for loan in loans %}
+        <tr>
+          <td class="strong">{{ loan.title }}</td>
+          <td><span class="inventory">{{ loan.inventory_no }}</span></td>
+          <td>{{ loan.full_name }}</td>
+          <td>{{ loan.issued_at.strftime('%d.%m.%Y') }}</td>
+          <td>
+            {% if loan.returned_at %}
+              <span class="badge badge-returned">Возвращена · {{ loan.returned_at.strftime('%d.%m.%Y') }}</span>
+            {% else %}
+              <span class="badge badge-loaned">Не возвращена</span>
+            {% endif %}
+          </td>
+          <td class="row-actions">
+            {% if not loan.returned_at %}
+              <form method="post" action="{{ url_for('return_loan', loan_id=loan.id) }}" onsubmit="return confirm('Оформить возврат этой книги?');">
+                <button class="button small secondary" type="submit">Оформить возврат</button>
+              </form>
+            {% else %}<span class="muted">—</span>{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty-state"><div class="empty-icon">↔</div><h2>{% if active_only %}Нет активных выдач{% else %}История пока пуста{% endif %}</h2><p>{% if active_only %}Все книги возвращены — или выдачи ещё не оформлялись.{% else %}Оформите первую выдачу книги, чтобы начать вести журнал.{% endif %}</p><a class="button primary" href="{{ url_for('new_loan') }}">Оформить выдачу</a></div>
+  {% endif %}
+</div>
+{% endblock %}

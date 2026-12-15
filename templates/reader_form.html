@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% set source = reader or {} %}
+{% block title %}{{ 'Редактирование читателя' if reader else 'Новый читатель' }}{% endblock %}
+{% block content %}
+<section class="form-shell">
+  <a class="back-link" href="{{ url_for('readers_page') }}">← К списку читателей</a>
+  <div class="form-card card">
+    <p class="eyebrow">Справочник</p>
+    <h1>{{ 'Редактировать читателя' if reader else 'Добавить читателя' }}</h1>
+    <p class="muted">Имя обязательно; контактные данные можно заполнить позднее.</p>
+    {% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" class="form-grid">
+      <label>ФИО <span class="required">*</span>
+        <input name="full_name" maxlength="200" required value="{{ request.form.get('full_name', source.get('full_name', '')) }}" placeholder="Например, Анна Смирнова">
+      </label>
+      <label>Группа
+        <input name="group_name" maxlength="80" value="{{ request.form.get('group_name', source.get('group_name') or '') }}" placeholder="Например, ИС-21">
+      </label>
+      <label>Электронная почта
+        <input type="email" name="email" maxlength="254" value="{{ request.form.get('email', source.get('email') or '') }}" placeholder="name@example.test">
+      </label>
+      <label>Телефон
+        <input type="tel" name="phone" maxlength="30" value="{{ request.form.get('phone', source.get('phone') or '') }}" placeholder="+7 900 000-00-00">
+      </label>
+      <div class="form-actions">
+        <button class="button primary" type="submit">{{ 'Сохранить изменения' if reader else 'Добавить читателя' }}</button>
+        <a class="button secondary" href="{{ url_for('readers_page') }}">Отмена</a>
+      </div>
+    </form>
+    <p class="form-note"><span class="required">*</span> Обязательное поле.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Оформление выдачи{% endblock %}
+{% block content %}
+<section class="form-shell">
+  <a class="back-link" href="{{ url_for('loans_page') }}">← К журналу выдач</a>
+  <div class="form-card card">
+    <p class="eyebrow">Новая операция</p>
+    <h1>Оформить выдачу</h1>
+    <p class="muted">После сохранения выдача появится в журнале и в списке активных выдач.</p>
+    {% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}
+    {% if not readers %}<div class="form-hint">Сначала добавьте читателя в разделе «Читатели».</div>{% endif %}
+    {% if not copies %}<div class="form-hint">Сейчас нет доступных экземпляров. Добавьте книгу или оформите возврат.</div>{% endif %}
+    <form method="post" class="form-grid">
+      <label>Экземпляр книги <span class="required">*</span>
+        <select name="copy_id" required {% if not copies %}disabled{% endif %}>
+          <option value="">Выберите экземпляр</option>
+          {% for copy in copies %}
+            <option value="{{ copy.id }}" {% if request.form.get('copy_id') == copy.id|string %}selected{% endif %}>{{ copy.title }} · {{ copy.inventory_no }} — {{ copy.author }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Читатель <span class="required">*</span>
+        <select name="reader_id" required {% if not readers %}disabled{% endif %}>
+          <option value="">Выберите читателя</option>
+          {% for reader in readers %}
+            <option value="{{ reader.id }}" {% if request.form.get('reader_id') == reader.id|string %}selected{% endif %}>{{ reader.full_name }}{% if reader.group_name %} · {{ reader.group_name }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Дата выдачи
+        <input type="date" name="issued_at" max="{{ today }}" value="{{ request.form.get('issued_at', today) }}">
+      </label>
+      <div class="form-actions">
+        <button class="button primary" type="submit" {% if not readers or not copies %}disabled{% endif %}>Оформить выдачу</button>
+        <a class="button secondary" href="{{ url_for('loans_page') }}">Отмена</a>
+      </div>
+    </form>
+    <p class="form-note"><span class="required">*</span> Обязательные поля. Выданный экземпляр нельзя выдать повторно до возврата.</p>
+  </div>
+</section>
+{% endblock %}

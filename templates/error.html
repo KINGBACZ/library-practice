@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Ошибка{% endblock %}
+{% block content %}
+<section class="error-panel card">
+  <div class="error-mark">!</div>
+  <p class="eyebrow">Что-то пошло не так</p>
+  <h1>{{ message }}</h1>
+  <p class="muted">{{ detail }}</p>
+  <a class="button primary" href="{{ url_for('loans_page') }}">Вернуться в приложение</a>
+</section>
+{% endblock %}

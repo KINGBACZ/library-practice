@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc">
+  <title id="title">ER-диаграмма базы данных библиотеки колледжа</title>
+  <desc id="desc">Три таблицы: book_copies и readers связаны отношением один ко многим с таблицей loans.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#688277"/>
+    </marker>
+    <style>
+      .bg { fill: #f4f7f4; }
+      .title { font: 700 27px Inter, Arial, sans-serif; fill: #182824; }
+      .subtitle { font: 14px Inter, Arial, sans-serif; fill: #697872; }
+      .card { fill: #fff; stroke: #dce6df; stroke-width: 1.5; }
+      .head-books { fill: #176c55; }
+      .head-readers { fill: #416d9c; }
+      .head-loans { fill: #8c6a23; }
+      .table-name { font: 700 17px Inter, Arial, sans-serif; fill: white; }
+      .table-desc { font: 12px Inter, Arial, sans-serif; fill: #edf7f1; }
+      .field { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #25372f; }
+      .tag { font: 700 11px Inter, Arial, sans-serif; fill: #167257; }
+      .muted-tag { font: 11px Inter, Arial, sans-serif; fill: #697872; }
+      .rule { stroke: #e8eee9; stroke-width: 1; }
+      .relation { fill: none; stroke: #688277; stroke-width: 2.2; marker-end: url(#arrow); }
+      .cardinality { font: 700 12px Inter, Arial, sans-serif; fill: #4a6257; }
+      .note { font: 13px Inter, Arial, sans-serif; fill: #53645b; }
+      .note-box { fill: #e8f2eb; stroke: #d2e4d7; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="790" rx="20"/>
+  <text class="title" x="48" y="50">ER-диаграмма · Библиотека колледжа</text>
+  <text class="subtitle" x="48" y="76">Реляционная база PostgreSQL · три таблицы</text>
+
+  <!-- Связи нарисованы под блоками таблиц. Один экземпляр/читатель — много записей истории. -->
+  <path class="relation" d="M 238 402 L 238 430 L 505 430 L 505 462"/>
+  <path class="relation" d="M 962 402 L 962 430 L 695 430 L 695 462"/>
+  <text class="cardinality" x="251" y="421">1</text>
+  <text class="cardinality" x="510" y="453">0..*</text>
+  <text class="cardinality" x="944" y="421">1</text>
+  <text class="cardinality" x="650" y="453">0..*</text>
+
+  <!-- book_copies -->
+  <g>
+    <rect class="card" x="48" y="106" width="380" height="296" rx="14"/>
+    <path class="head-books" d="M 62 106 H 414 Q 428 106 428 120 V 158 H 48 V 120 Q 48 106 62 106 Z"/>
+    <text class="table-name" x="68" y="133">book_copies</text>
+    <text class="table-desc" x="68" y="150">Экземпляры книг</text>
+    <line class="rule" x1="48" y1="198" x2="428" y2="198"/>
+    <line class="rule" x1="48" y1="232" x2="428" y2="232"/>
+    <line class="rule" x1="48" y1="266" x2="428" y2="266"/>
+    <line class="rule" x1="48" y1="300" x2="428" y2="300"/>
+    <line class="rule" x1="48" y1="334" x2="428" y2="334"/>
+    <line class="rule" x1="48" y1="368" x2="428" y2="368"/>
+    <text class="field" x="68" y="184">id BIGINT</text><text class="tag" x="333" y="184">PK</text>
+    <text class="field" x="68" y="218">inventory_no VARCHAR(40)</text><text class="tag" x="333" y="218">UNIQUE</text>
+    <text class="field" x="68" y="252">title VARCHAR(200)</text><text class="muted-tag" x="333" y="252">NOT NULL</text>
+    <text class="field" x="68" y="286">author VARCHAR(200)</text><text class="muted-tag" x="333" y="286">NOT NULL</text>
+    <text class="field" x="68" y="320">publication_year SMALLINT</text><text class="muted-tag" x="333" y="320">NULL</text>
+    <text class="field" x="68" y="354">created_at TIMESTAMPTZ</text><text class="muted-tag" x="333" y="354">NOT NULL</text>
+    <text class="muted-tag" x="68" y="389">PK — первичный ключ</text>
+  </g>
+
+  <!-- readers -->
+  <g>
+    <rect class="card" x="772" y="106" width="380" height="296" rx="14"/>
+    <path class="head-readers" d="M 786 106 H 1138 Q 1152 106 1152 120 V 158 H 772 V 120 Q 772 106 786 106 Z"/>
+    <text class="table-name" x="792" y="133">readers</text>
+    <text class="table-desc" x="792" y="150">Читатели</text>
+    <line class="rule" x1="772" y1="198" x2="1152" y2="198"/>
+    <line class="rule" x1="772" y1="232" x2="1152" y2="232"/>
+    <line class="rule" x1="772" y1="266" x2="1152" y2="266"/>
+    <line class="rule" x1="772" y1="300" x2="1152" y2="300"/>
+    <line class="rule" x1="772" y1="334" x2="1152" y2="334"/>
+    <line class="rule" x1="772" y1="368" x2="1152" y2="368"/>
+    <text class="field" x="792" y="184">id BIGINT</text><text class="tag" x="1057" y="184">PK</text>
+    <text class="field" x="792" y="218">full_name VARCHAR(200)</text><text class="muted-tag" x="1057" y="218">NOT NULL</text>
+    <text class="field" x="792" y="252">group_name VARCHAR(80)</text><text class="muted-tag" x="1057" y="252">NULL</text>
+    <text class="field" x="792" y="286">email VARCHAR(254)</text><text class="tag" x="1057" y="286">UNIQUE</text>
+    <text class="field" x="792" y="320">phone VARCHAR(30)</text><text class="muted-tag" x="1057" y="320">NULL</text>
+    <text class="field" x="792" y="354">created_at TIMESTAMPTZ</text><text class="muted-tag" x="1057" y="354">NOT NULL</text>
+    <text class="muted-tag" x="792" y="389">PK — первичный ключ</text>
+  </g>
+
+  <!-- loans -->
+  <g>
+    <rect class="card" x="410" y="462" width="380" height="262" rx="14"/>
+    <path class="head-loans" d="M 424 462 H 776 Q 790 462 790 476 V 514 H 410 V 476 Q 410 462 424 462 Z"/>
+    <text class="table-name" x="430" y="489">loans</text>
+    <text class="table-desc" x="430" y="506">История выдач и возвратов</text>
+    <line class="rule" x1="410" y1="554" x2="790" y2="554"/>
+    <line class="rule" x1="410" y1="588" x2="790" y2="588"/>
+    <line class="rule" x1="410" y1="622" x2="790" y2="622"/>
+    <line class="rule" x1="410" y1="656" x2="790" y2="656"/>
+    <line class="rule" x1="410" y1="690" x2="790" y2="690"/>
+    <text class="field" x="430" y="540">id BIGINT</text><text class="tag" x="695" y="540">PK</text>
+    <text class="field" x="430" y="574">copy_id BIGINT</text><text class="tag" x="695" y="574">FK</text>
+    <text class="field" x="430" y="608">reader_id BIGINT</text><text class="tag" x="695" y="608">FK</text>
+    <text class="field" x="430" y="642">issued_at DATE</text><text class="muted-tag" x="695" y="642">NOT NULL</text>
+    <text class="field" x="430" y="676">returned_at DATE</text><text class="muted-tag" x="695" y="676">NULL = активна</text>
+    <text class="field" x="430" y="710">created_at TIMESTAMPTZ</text><text class="muted-tag" x="695" y="710">NOT NULL</text>
+  </g>
+
+  <rect class="note-box" x="48" y="746" width="1104" height="30" rx="8"/>
+  <text class="note" x="64" y="766">Каждая выдача относится к одному экземпляру и одному читателю; история не удаляется при возврате.</text>
+</svg>
